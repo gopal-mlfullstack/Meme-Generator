@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Search, Flame, Sparkles, Users, Trophy } from "lucide-react";
-
+import Carousel from "./components/Carousel";
 function App() {
   return (
     <>
@@ -70,7 +70,7 @@ function App() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent"
         >
-          Create Memes That Slap
+          Create Memes That Slap🔥
         </motion.h1>
 
         <motion.p
@@ -92,8 +92,10 @@ function App() {
         </motion.button>
       </section>
 
-      {/* Spacer for upcoming sections */}
-      <div className="h-96 bg-black/20" />
+      {/* Carousels */}
+      <Carousel title="Trending 🔥" />
+      <Carousel title="New Uploads ✨" />
+      <Carousel title="Community Picks 👥" />
     </>
   );
 }
