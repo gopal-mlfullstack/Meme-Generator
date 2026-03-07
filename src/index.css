@@ -1,22 +1,46 @@
+/* MUST BE FIRST: Tailwind core */
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 
+/* Fonts - after Tailwind */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Impact&display=swap");
+
+/* Base layer - define vars and direct styles (no @apply bg-* here) */
 @layer base {
     :root {
-        --background: 240 10% 3.9%;
-        --foreground: 0 0% 98%;
+        --background: hsl(240 10% 3.9%);
+        --foreground: hsl(0 0% 98%);
     }
 
     body {
-        @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] font-sans antialiased;
+        background-color: var(--background);
+        color: var(--foreground);
         font-family: "Inter", system-ui, sans-serif;
+        margin: 0;
+        padding: 0;
     }
 }
 
-/* Fix gradient text clipping */
+/* Custom utilities */
 @layer utilities {
-    .bg-clip-text {
-        -webkit-background-clip: text;
-        background-clip: text;
+    .font-impact {
+        font-family: "Impact", "Arial Black", sans-serif;
+    }
+
+    .text-stroke-3 {
+        -webkit-text-stroke: 3px black;
+        text-stroke: 3px black;
+    }
+    .text-stroke-4 {
+        -webkit-text-stroke: 4px black;
+        text-stroke: 4px black;
+    }
+    .text-stroke-5 {
+        -webkit-text-stroke: 5px black;
+        text-stroke: 5px black;
+    }
+    .text-stroke-6 {
+        -webkit-text-stroke: 6px black;
+        text-stroke: 6px black;
     }
 }

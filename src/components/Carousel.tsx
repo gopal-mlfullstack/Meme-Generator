@@ -10,7 +10,14 @@ interface Meme {
   height: number;
 }
 
-export default function Carousel({ title }: { title: string }) {
+export default function Carousel({
+  title,
+  onMemeSelect,
+}: {
+  title: string;
+  onMemeSelect?: (url: string) => void;
+}) {
+  // ... rest of your code ...
   const [memes, setMemes] = useState<Meme[]>([]);
   const [loading, setLoading] = useState(true);
   const controls = useAnimationControls();
@@ -114,6 +121,7 @@ export default function Carousel({ title }: { title: string }) {
                   boxShadow: "0 25px 50px -12px rgba(139, 92, 246, 0.5)",
                 }}
                 transition={{ duration: 0.3 }}
+                onClick={() => onMemeSelect && onMemeSelect(meme.url)}
               >
                 {/* Image – base layer */}
                 <img
